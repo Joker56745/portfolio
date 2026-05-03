@@ -2,86 +2,46 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>Портфолио</title>
+  <title>ToDo App</title>
 
   <style>
     body {
-      margin: 0;
       font-family: Arial;
       background: #f4f4f4;
-      color: #333;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
     }
 
-    /* шапка */
-    header {
-      background: #222;
-      color: white;
-      padding: 50px 20px;
-      text-align: center;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 32px;
-    }
-
-    header p {
-      margin-top: 10px;
-      color: #aaa;
-    }
-
-    /* секции */
-    section {
-      max-width: 900px;
-      margin: 20px auto;
+    .app {
       background: white;
       padding: 20px;
       border-radius: 10px;
+      width: 300px;
     }
 
-    h2 {
-      margin-top: 0;
+    input {
+      width: 70%;
+      padding: 8px;
     }
 
-    /* навыки */
-    ul {
-      padding-left: 20px;
-    }
-
-    /* проекты */
-    .projects {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .card {
-      flex: 1;
-      min-width: 200px;
-      background: #eee;
-      padding: 15px;
-      border-radius: 8px;
-    }
-
-    /* кнопка */
     button {
-      padding: 10px 20px;
-      background: black;
-      color: white;
-      border: none;
+      padding: 8px;
       cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #eee;
+      margin-top: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
       border-radius: 5px;
-    }
-
-    button:hover {
-      background: #444;
-    }
-
-    /* адаптив */
-    @media (max-width: 600px) {
-      .projects {
-        flex-direction: column;
-      }
     }
   </style>
 
@@ -89,54 +49,40 @@
 
 <body>
 
-<header>
-  <h1>Иван Иванов</h1>
-  <p>Junior Frontend Developer</p>
-</header>
+<div class="app">
+  <h2>ToDo List</h2>
 
-<section>
-  <h2>Обо мне</h2>
-  <p>
-    Я начинающий разработчик. Изучаю HTML, CSS и JavaScript.
-    Хочу работать в IT и развиваться в веб-разработке.
-  </p>
-</section>
+  <input id="taskInput" placeholder="Новая задача">
+  <button onclick="addTask()">Добавить</button>
 
-<section>
-  <h2>Навыки</h2>
-  <ul>
-    <li>HTML</li>
-    <li>CSS</li>
-    <li>JavaScript (база)</li>
-  </ul>
-</section>
-
-<section>
-  <h2>Проекты</h2>
-
-  <div class="projects">
-    <div class="card">
-      <h3>ToDo List</h3>
-      <p>Простое приложение для задач</p>
-    </div>
-
-    <div class="card">
-      <h3>Weather App</h3>
-      <p>Работа с API</p>
-    </div>
-  </div>
-
-</section>
-
-<section>
-  <h2>Контакт</h2>
-  <button onclick="sayHello()">Связаться</button>
-</section>
+  <ul id="taskList"></ul>
+</div>
 
 <script>
-function sayHello() {
-  alert("Напиши мне в Telegram 🙂");
+
+function addTask() {
+  let input = document.getElementById("taskInput");
+  let text = input.value;
+
+  if (text === "") return;
+
+  let li = document.createElement("li");
+  li.innerText = text;
+
+  let btn = document.createElement("button");
+  btn.innerText = "❌";
+
+  btn.onclick = function() {
+    li.remove();
+  };
+
+  li.appendChild(btn);
+
+  document.getElementById("taskList").appendChild(li);
+
+  input.value = "";
 }
+
 </script>
 
 </body>
